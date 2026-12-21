@@ -73,7 +73,7 @@
 
 <section id="intro" class="screen">
   <h1 class="script" id="h1">Per te</h1>
-  <p>Ho raccolto qualche pezzetto della nostra storia.<br>Alza il volume e mettiti comoda.</p>
+  <p id="intro-p">&nbsp;</p>
   <button id="start" style="visibility:hidden">Inizia ♥</button>
   <small>🔊 con la musica</small>
 </section>
@@ -85,8 +85,8 @@
 <section id="final" class="screen hidden"></section>
 
 <section id="after" class="screen hidden">
-  <div class="t script">Ti amo</div>
-  <div class="s">…e adesso vieni ad abbracciarmi ♥</div>
+  <div class="t script" id="af1"></div>
+  <div class="s" id="af2"></div>
 </section>
 
 <audio id="music" preload="none"></audio>
@@ -105,17 +105,17 @@ const FINALE_LEAD = 14;      // secondi lasciati alla domanda finale prima che f
 let PHOTO_SECONDS = 4;       // calcolata sotto per far finire tutto con la canzone
 
 const story = [
-  {card:"Ti ricordi?", sub:"Tutto è cominciato così, quasi per caso…"},
+  {card:0},
   ...range(1,24),
-  {card:"Mano nella mano", sub:"…in giro per il mondo, solo noi due."},
+  {card:1},
   ...range(25,38),
-  {card:"Poi la vita", sub:"ci ha fatto il regalo più grande."},
+  {card:2},
   39,40,41,51,52,...range(42,49),
-  {card:"E non è finita qui…", sub:"perché l'amore, quando c'è, si moltiplica."},
+  {card:3},
   50,53,54,55,
-  {card:"Oggi siamo in quattro", sub:"e ogni giorno con voi è il mio posto preferito."},
+  {card:4},
   ...range(56,65),
-  {card:"Dopo tutto questo tempo…", sub:"a mano a mano, ti ho scelta ogni giorno."},
+  {card:5},
   66
 ];
 {const nPhotos=story.filter(x=>typeof x==="number").length-1, nCards=story.length-nPhotos-1;
@@ -134,12 +134,12 @@ const els=story.map(item=>{
     d.dataset.src=src;
   }else{
     d.className="slide card";
-    d.innerHTML=`<div><div class="t script">${item.card}</div><div class="s">${item.sub}</div></div>`;
+    d.dataset.ci=item.card; d.innerHTML=`<div><div class="t script"></div><div class="s"></div></div>`;
   }
   show.appendChild(d);return d;
 });
 /* contenuti cifrati: la chiave è solo nel link (dopo #) */
-let KEY=null;
+let KEY=null, T=null;
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 async function dec(url){
   const buf=new Uint8Array(await (await fetch(url)).arrayBuffer());
@@ -156,7 +156,9 @@ async function load(i){
 (async()=>{
   try{
     KEY=await crypto.subtle.importKey("raw",b64u(location.hash.slice(1)),"AES-GCM",false,["decrypt"]);
-    const meta=JSON.parse(new TextDecoder().decode(await dec("meta.bin")));
+    T=JSON.parse(new TextDecoder().decode(await dec("meta.bin")));
+    els.forEach(d=>{if(d.dataset.ci!==undefined){const c=T.cards[+d.dataset.ci];d.querySelector(".t").textContent=c[0];d.querySelector(".s").textContent=c[1]}});
+    document.getElementById("af1").textContent=T.after;document.getElementById("intro-p").innerHTML=T.intro;document.getElementById("af2").textContent=T.after2;
     for(let i=0;i<5;i++)load(i);
     document.getElementById("start").style.visibility="visible";
   }catch(e){
@@ -215,11 +217,11 @@ function finale(){
   bar.style.opacity=0;
   const f=document.getElementById("final");
   f.innerHTML=`<div class="pre">
-      <span style="animation-delay:.3s">Abbiamo riso, viaggiato, litigato e fatto pace.</span>
-      <span style="animation-delay:2.3s">Abbiamo costruito una famiglia bellissima.</span>
-      <span style="animation-delay:4.3s">Manca solo una cosa…</span></div>
-    <div class="q script" style="animation-delay:6.8s">Vuoi sposarmi?</div>
-    <div class="btns" style="animation-delay:9s"><button id="yes">Sì</button><button id="yes2">Sì, certo!</button></div>`;
+      <span style="animation-delay:.3s">${T.pre[0]}</span>
+      <span style="animation-delay:2.3s">${T.pre[1]}</span>
+      <span style="animation-delay:4.3s">${T.pre[2]}</span></div>
+    <div class="q script" style="animation-delay:6.8s">${T.q}</div>
+    <div class="btns" style="animation-delay:9s"><button id="yes">${T.yes}</button><button id="yes2">${T.yes2}</button></div>`;
   show.classList.add("hidden"); f.classList.remove("hidden");
   const go=()=>{f.classList.add("hidden");document.getElementById("after").classList.remove("hidden");hearts()};
   document.getElementById("yes").onclick=go; document.getElementById("yes2").onclick=go;
