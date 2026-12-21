@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140c0e">
+<title>Per te ❤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{--rose:#f3c6cf;--gold:#e9c98b;--bg:#140c0e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:#fff;overflow:hidden;
+    font-family:"Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;transition:opacity 1.2s ease}
+  .hidden{opacity:0;pointer-events:none}
+  .script{font-family:"Great Vibes",cursive;font-weight:400}
+
+  /* intro */
+  #intro{background:radial-gradient(ellipse at center,#3a1b22 0%,var(--bg) 70%);z-index:30}
+  #intro h1{font-size:clamp(46px,13vw,90px);color:var(--rose);margin-bottom:8px}
+  #intro p{font-size:clamp(18px,5vw,24px);opacity:.85;font-style:italic;max-width:520px;line-height:1.4}
+  #start{margin-top:40px;border:1px solid var(--gold);background:transparent;color:var(--gold);
+    font:600 18px "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;
+    padding:16px 34px;border-radius:40px;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+  #intro small{margin-top:18px;opacity:.55;font-size:15px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,201,139,.45)}50%{box-shadow:0 0 0 14px rgba(233,201,139,0)}}
+
+  /* slideshow */
+  #show{z-index:10;padding:0}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+  .slide.on{opacity:1}
+  .slide .bgblur{position:absolute;inset:-40px;background-size:cover;background-position:center;
+    filter:blur(28px) brightness(.45);transform:scale(1.1)}
+  .slide img{position:absolute;inset:0;margin:auto;max-width:94%;max-height:86%;object-fit:contain;
+    border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .slide.on img{animation:kb var(--dur,5s) ease-out forwards}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .card{display:flex;align-items:center;justify-content:center;padding:30px;
+    background:radial-gradient(ellipse at center,#3a1b22 0%,var(--bg) 75%)}
+  .card div{max-width:640px}
+  .card .t{font-size:clamp(40px,11vw,76px);color:var(--rose);line-height:1.15}
+  .card .s{margin-top:16px;font-size:clamp(19px,5.2vw,26px);font-style:italic;opacity:.85;line-height:1.4}
+  .slide.on.card div{animation:rise 2s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  #bar{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:12;
+    transition:width .5s linear;opacity:.7}
+  #hint{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:12;font-size:14px;opacity:0;
+    transition:opacity .5s}
+  #hint.show{opacity:.7}
+
+  /* finale */
+  #final{z-index:20;background:radial-gradient(ellipse at center,#4a1f2a 0%,var(--bg) 72%)}
+  #final .q{font-size:clamp(56px,16vw,120px);color:var(--rose);line-height:1.05;text-shadow:0 0 30px rgba(243,198,207,.35)}
+  #final .pre{font-size:clamp(20px,5.5vw,28px);font-style:italic;opacity:.9;max-width:560px;line-height:1.45;margin-bottom:24px}
+  #final .pre span{display:block;opacity:0;animation:rise 1.6s ease-out forwards}
+  #final .q{opacity:0;animation:rise 2s ease-out forwards}
+  .btns{display:flex;gap:18px;margin-top:40px;opacity:0;animation:rise 1.5s ease-out forwards;position:relative;min-height:60px}
+  .btns button{font:600 22px "Cormorant Garamond",serif;padding:14px 42px;border-radius:40px;cursor:pointer;border:0}
+  #yes{background:var(--gold);color:#2a1418}
+  #yes2{background:transparent;color:var(--gold);border:1px solid var(--gold)!important}
+  #after{z-index:25;background:radial-gradient(ellipse at center,#5a2532 0%,var(--bg) 75%)}
+  #after .t{font-size:clamp(60px,18vw,130px);color:var(--rose)}
+  #after .s{font-size:clamp(20px,5.5vw,28px);font-style:italic;margin-top:10px;opacity:.9}
+  .heart{position:fixed;bottom:-40px;z-index:26;pointer-events:none;color:#ff6b88;animation:fly linear forwards}
+  @keyframes fly{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section id="intro" class="screen">
+  <h1 class="script" id="h1">Per te</h1>
+  <p>Ho raccolto qualche pezzetto della nostra storia.<br>Alza il volume e mettiti comoda.</p>
+  <button id="start" style="visibility:hidden">Inizia ♥</button>
+  <small>🔊 con la musica</small>
+</section>
+
+<section id="show" class="screen hidden"></section>
+<div id="bar"></div>
+<div id="hint">❚❚ in pausa</div>
+
+<section id="final" class="screen hidden"></section>
+
+<section id="after" class="screen hidden">
+  <div class="t script">Ti amo</div>
+  <div class="s">…e adesso vieni ad abbracciarmi ♥</div>
+</section>
+
+<audio id="music" preload="none"></audio>
+<div id="yt" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;overflow:hidden"></div>
+
+<script>
+/* ============ CONFIGURAZIONE ============
+   Musica: metti il file "musica.mp3" nella stessa cartella,
+   oppure scrivi qui l'ID di un video YouTube (la parte dopo v=).   */
+const YOUTUBE_ID = "W6BnNa1J8gc";
+const YT_START = 0;          // secondo da cui far partire il brano
+const PHOTO_SECONDS = 4.2;   // durata di ogni foto
+const CARD_SECONDS = 4.5;    // durata dei titoli di capitolo
+
+const story = [
+  {card:"Ti ricordi?", sub:"Tutto è cominciato così, quasi per caso…"},
+  ...range(1,24),
+  {card:"Mano nella mano", sub:"…in giro per il mondo, solo noi due."},
+  ...range(25,38),
+  {card:"Poi la vita", sub:"ci ha fatto il regalo più grande."},
+  ...range(39,49),
+  {card:"E non è finita qui…", sub:"perché l'amore, quando c'è, si moltiplica."},
+  ...range(50,55),
+  {card:"Oggi siamo in quattro", sub:"e ogni giorno con voi è il mio posto preferito."},
+  ...range(56,65),
+  {card:"Dopo tutto questo tempo…", sub:"a mano a mano, ti ho scelta ogni giorno."},
+  66
+];
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r}
+const pad=n=>String(n).padStart(2,"0");
+
+/* ============ SLIDESHOW ============ */
+const show=document.getElementById("show"), bar=document.getElementById("bar");
+const els=story.map(item=>{
+  const d=document.createElement("div");
+  if(typeof item==="number"){
+    const src=`img/${pad(item)}.bin`;
+    d.className="slide";
+    d.innerHTML=`<div class="bgblur"></div><img alt="" decoding="async">`;
+    d.dataset.src=src;
+  }else{
+    d.className="slide card";
+    d.innerHTML=`<div><div class="t script">${item.card}</div><div class="s">${item.sub}</div></div>`;
+  }
+  show.appendChild(d);return d;
+});
+/* contenuti cifrati: la chiave è solo nel link (dopo #) */
+let KEY=null;
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function dec(url){
+  const buf=new Uint8Array(await (await fetch(url)).arrayBuffer());
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12));
+}
+async function load(i){
+  const d=els[i]; if(!d||!d.dataset.src||d.dataset.loaded)return;
+  d.dataset.loaded=1;
+  try{
+    const u=URL.createObjectURL(new Blob([await dec(d.dataset.src)],{type:"image/jpeg"}));
+    d.querySelector("img").src=u; d.querySelector(".bgblur").style.backgroundImage=`url(${u})`;
+  }catch(e){d.dataset.loaded=""}
+}
+(async()=>{
+  try{
+    KEY=await crypto.subtle.importKey("raw",b64u(location.hash.slice(1)),"AES-GCM",false,["decrypt"]);
+    const meta=JSON.parse(new TextDecoder().decode(await dec("meta.bin")));
+    document.getElementById("h1").textContent="Per te, "+meta.name;
+    document.title="Per te, "+meta.name+" ❤";
+    for(let i=0;i<5;i++)load(i);
+    document.getElementById("start").style.visibility="visible";
+  }catch(e){
+    document.querySelector("#intro p").textContent="Questa pagina si apre solo dal QR code nella scatola 🎁";
+    document.querySelector("#intro small").remove();
+  }
+})();
+
+let idx=-1, timer=null, paused=false, remaining=0, stepStart=0;
+function dur(i){if(i===els.length-1)return 7000;return (els[i].classList.contains("card")?CARD_SECONDS:PHOTO_SECONDS)*1000}
+function next(){
+  if(idx>=0)els[idx].classList.remove("on");
+  idx++;
+  if(idx>=els.length){return finale()}
+  for(let k=1;k<=4;k++)load(idx+k);
+  els[idx].style.setProperty("--dur",(dur(idx)/1000+1.5)+"s");
+  els[idx].classList.add("on");
+  bar.style.width=((idx+1)/els.length*100)+"%";
+  remaining=dur(idx); stepStart=Date.now(); timer=setTimeout(next,remaining);
+}
+show.addEventListener("click",()=>{
+  if(idx<0||idx>=els.length)return;
+  paused=!paused;
+  document.getElementById("hint").classList.toggle("show",paused);
+  if(paused){clearTimeout(timer);remaining-=Date.now()-stepStart;pauseMusic()}
+  else{stepStart=Date.now();timer=setTimeout(next,Math.max(remaining,300));playMusic()}
+});
+
+/* ============ MUSICA ============ */
+const audio=document.getElementById("music"); let yt=null, useYT=!!YOUTUBE_ID;
+if(useYT){
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady=()=>{
+    yt=new YT.Player("yt",{width:1,height:1,videoId:YOUTUBE_ID,
+      playerVars:{playsinline:1,controls:0,start:YT_START,rel:0},
+      events:{onStateChange:e=>{if(e.data===0){yt.seekTo(YT_START);yt.playVideo()}}}});
+  };
+}
+function playMusic(){
+  if(useYT){try{yt&&yt.playVideo()}catch(e){}}
+  else{audio.loop=true;audio.play().catch(()=>{})}
+}
+function pauseMusic(){if(useYT){try{yt&&yt.pauseVideo()}catch(e){}}else audio.pause()}
+
+document.getElementById("start").addEventListener("click",()=>{
+  playMusic();
+  document.getElementById("intro").classList.add("hidden");
+  show.classList.remove("hidden");
+  setTimeout(next,600);
+});
+
+/* ============ FINALE ============ */
+function finale(){
+  bar.style.opacity=0;
+  const f=document.getElementById("final");
+  f.innerHTML=`<div class="pre">
+      <span style="animation-delay:.3s">Abbiamo riso, viaggiato, litigato e fatto pace.</span>
+      <span style="animation-delay:2.3s">Abbiamo costruito una famiglia bellissima.</span>
+      <span style="animation-delay:4.3s">Manca solo una cosa…</span></div>
+    <div class="q script" style="animation-delay:6.8s">Vuoi sposarmi?</div>
+    <div class="btns" style="animation-delay:9s"><button id="yes">Sì</button><button id="yes2">Sì, certo!</button></div>`;
+  show.classList.add("hidden"); f.classList.remove("hidden");
+  const go=()=>{f.classList.add("hidden");document.getElementById("after").classList.remove("hidden");hearts()};
+  document.getElementById("yes").onclick=go; document.getElementById("yes2").onclick=go;
+}
+function hearts(){
+  let n=0;const iv=setInterval(()=>{
+    const h=document.createElement("div");h.className="heart";h.textContent="♥";
+    h.style.left=Math.random()*100+"vw";h.style.fontSize=(16+Math.random()*34)+"px";
+    h.style.animationDuration=(4+Math.random()*4)+"s";document.body.appendChild(h);
+    setTimeout(()=>h.remove(),9000); if(++n>140)clearInterval(iv);
+  },90);
+}
+</script>
+</body>
+</html>
