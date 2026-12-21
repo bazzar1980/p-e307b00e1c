@@ -107,9 +107,9 @@ const story = [
   {card:"Mano nella mano", sub:"…in giro per il mondo, solo noi due."},
   ...range(25,38),
   {card:"Poi la vita", sub:"ci ha fatto il regalo più grande."},
-  ...range(39,49),
+  39,40,41,51,52,...range(42,49),
   {card:"E non è finita qui…", sub:"perché l'amore, quando c'è, si moltiplica."},
-  ...range(50,55),
+  50,53,54,55,
   {card:"Oggi siamo in quattro", sub:"e ogni giorno con voi è il mio posto preferito."},
   ...range(56,65),
   {card:"Dopo tutto questo tempo…", sub:"a mano a mano, ti ho scelta ogni giorno."},
@@ -152,8 +152,6 @@ async function load(i){
   try{
     KEY=await crypto.subtle.importKey("raw",b64u(location.hash.slice(1)),"AES-GCM",false,["decrypt"]);
     const meta=JSON.parse(new TextDecoder().decode(await dec("meta.bin")));
-    document.getElementById("h1").textContent="Per te, "+meta.name;
-    document.title="Per te, "+meta.name+" ❤";
     for(let i=0;i<5;i++)load(i);
     document.getElementById("start").style.visibility="visible";
   }catch(e){
