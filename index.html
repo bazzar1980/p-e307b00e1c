@@ -31,7 +31,7 @@
 
   /* slideshow */
   #show{z-index:10;padding:0}
-  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;overflow:hidden}
   .slide.on{opacity:1}
   .slide .bgblur{position:absolute;inset:-40px;background-size:cover;background-position:center;
     filter:blur(28px) brightness(.45);transform:scale(1.1)}
@@ -98,8 +98,11 @@
    oppure scrivi qui l'ID di un video YouTube (la parte dopo v=).   */
 const YOUTUBE_ID = "W6BnNa1J8gc";
 const YT_START = 0;          // secondo da cui far partire il brano
-const PHOTO_SECONDS = 4.2;   // durata di ogni foto
-const CARD_SECONDS = 4.5;    // durata dei titoli di capitolo
+const SONG_SECONDS = 216;    // durata della canzone (3:36)
+const CARD_SECONDS = 3.2;    // durata dei titoli di capitolo
+const HEART_SECONDS = 6;     // cuore d'ombra finale
+const FINALE_LEAD = 14;      // secondi lasciati alla domanda finale prima che finisca la canzone
+let PHOTO_SECONDS = 4;       // calcolata sotto per far finire tutto con la canzone
 
 const story = [
   {card:"Ti ricordi?", sub:"Tutto è cominciato così, quasi per caso…"},
@@ -115,6 +118,8 @@ const story = [
   {card:"Dopo tutto questo tempo…", sub:"a mano a mano, ti ho scelta ogni giorno."},
   66
 ];
+{const nPhotos=story.filter(x=>typeof x==="number").length-1, nCards=story.length-nPhotos-1;
+ PHOTO_SECONDS=(SONG_SECONDS-FINALE_LEAD-HEART_SECONDS-nCards*CARD_SECONDS)/nPhotos;}
 function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r}
 const pad=n=>String(n).padStart(2,"0");
 
@@ -161,7 +166,7 @@ async function load(i){
 })();
 
 let idx=-1, timer=null, paused=false, remaining=0, stepStart=0;
-function dur(i){if(i===els.length-1)return 7000;return (els[i].classList.contains("card")?CARD_SECONDS:PHOTO_SECONDS)*1000}
+function dur(i){if(i===els.length-1)return HEART_SECONDS*1000;return (els[i].classList.contains("card")?CARD_SECONDS:PHOTO_SECONDS)*1000}
 function next(){
   if(idx>=0)els[idx].classList.remove("on");
   idx++;
@@ -187,12 +192,12 @@ if(useYT){
   window.onYouTubeIframeAPIReady=()=>{
     yt=new YT.Player("yt",{width:1,height:1,videoId:YOUTUBE_ID,
       playerVars:{playsinline:1,controls:0,start:YT_START,rel:0},
-      events:{onStateChange:e=>{if(e.data===0){yt.seekTo(YT_START);yt.playVideo()}}}});
+      events:{onStateChange:e=>{if(e.data===1)musicStarted()}}});
   };
 }
 function playMusic(){
   if(useYT){try{yt&&yt.playVideo()}catch(e){}}
-  else{audio.loop=true;audio.play().catch(()=>{})}
+  else{audio.play().catch(()=>{})}
 }
 function pauseMusic(){if(useYT){try{yt&&yt.pauseVideo()}catch(e){}}else audio.pause()}
 
@@ -200,8 +205,10 @@ document.getElementById("start").addEventListener("click",()=>{
   playMusic();
   document.getElementById("intro").classList.add("hidden");
   show.classList.remove("hidden");
-  setTimeout(next,600);
+  startFallback=setTimeout(musicStarted,4000); /* se la musica non parte, si va avanti comunque */
 });
+let started=false,startFallback=null;
+function musicStarted(){if(started)return;started=true;clearTimeout(startFallback);next()}
 
 /* ============ FINALE ============ */
 function finale(){
